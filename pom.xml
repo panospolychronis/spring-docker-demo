@@ -1,34 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
                              http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.example</groupId>
+    <!-- Basic project metadata -->
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.panospolychronis</groupId>
     <artifactId>spring-docker-demo</artifactId>
     <version>1.0.0</version>
-    <packaging>jar</packaging>
+    <name>Spring Docker Demo</name>
+    <description>Simple Spring Boot web app for Jenkins + Docker CI/CD demo</description>
 
+    <!-- Parent: Spring Boot starter -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.3</version> <!-- use the latest stable version -->
+        <relativePath/> <!-- lookup parent from the repository -->
+    </parent>
+
+    <!-- Java version -->
     <properties>
         <java.version>21</java.version>
-        <spring.boot.version>3.3.5</spring.boot.version>
     </properties>
 
+    <!-- Dependencies -->
     <dependencies>
+        <!-- Spring Boot Web Starter (includes Tomcat and REST support) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>${spring.boot.version}</version>
+        </dependency>
+
+        <!-- Optional: for unit testing -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
+    <!-- Build configuration -->
     <build>
         <plugins>
+
+            <!-- Spring Boot plugin: makes the JAR executable -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <version>${spring.boot.version}</version>
+                <version>3.3.3</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
+
+            <!-- Compiler plugin: ensure we use Java 21 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                </configuration>
+            </plugin>
+
         </plugins>
     </build>
+
 </project>
